@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LoveMeter - প্রেমের ক্যালকুলেটর</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    h1, button {
+  font-family: 'Noto Sans Bengali', sans-serif;
+}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Kohinoor bangla', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #8e0e00, #1f1c18);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #ff4d4d;
+      text-shadow: 0 0 15px rgba(255, 77, 77, 0.7);
+    }
+
+    .heart {
+      font-size: 4.5rem;
+      color: #ff3366;
+      margin-bottom: 25px;
+      animation: beat 1.4s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.15); }
+    }
+
+    .input-group {
+      margin: 25px 0;
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      padding: 16px 20px 16px 50px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    input::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    input:focus {
+      background: rgba(255,255,255,0.25);
+      box-shadow: 0 0 15px rgba(255, 77, 77, 0.4);
+    }
+
+    .icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #ff4d4d;
+      font-size: 1.4rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff3366, #ff4d4d);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 8px 25px rgba(255, 51, 102, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(255, 51, 102, 0.6);
+    }
+
+    #result {
+      margin-top: 35px;
+      font-size: 2.2rem;
+      font-weight: bold;
+      min-height: 80px;
+      opacity: 0;
+      transition: opacity 0.8s;
+    }
+
+    #percentage {
+      font-size: 3.8rem;
+      color: #ffeb3b;
+      text-shadow: 0 0 20px rgba(255, 235, 59, 0.8);
+    }
+
+    #message {
+      font-size: 1.3rem;
+      margin-top: 15px;
+      color: #ffebee;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="heart">❤️</div>
+  <h1>LoveMeter</h1>
+  <p style="margin-bottom:30px; opacity:0.9;">দেখি তোমাদের প্রেম কতটা গভীর! 💕</p>
+
+  <div class="input-group">
+    <i class="fas fa-user icon"></i>
+    <input type="text" id="name1" placeholder="তোমার নাম" maxlength="25">
+  </div>
+
+  <div class="input-group">
+    <i class="fas fa-heart icon"></i>
+    <input type="text" id="name2" placeholder="তোমার প্রিয় মানুষের নাম" maxlength="25">
+  </div>
+
+  <button onclick="calculateLove()">ক্যালকুলেট করো 💘</button>
+
+  <div id="result">
+    <div id="percentage"></div>
+    <div id="message"></div>
+  </div>
+
+  <div class="footer">
+    Develoved By Mubin • LoveMeter 2026
+  </div>
+</div>
+
+<script>
+  function calculateLove() {
+    const name1 = document.getElementById("name1").value.trim();
+    const name2 = document.getElementById("name2").value.trim();
+    const resultDiv = document.getElementById("result");
+    const percentEl = document.getElementById("percentage");
+    const msgEl = document.getElementById("message");
+
+    if (!name1 || !name2) {
+      alert("দুইটা নামই লিখতে হবে!");
+      return;
+    }
+
+    // ছোট হাতের করে + স্পেস রিমুভ করে একটা সিম্পল hash তৈরি
+    const combined = (name1 + name2).toLowerCase().replace(/\s+/g, '');
+    let hash = 0;
+    for (let i = 0; i < combined.length; i++) {
+      hash = (hash * 31 + combined.charCodeAt(i)) % 10000;
+    }
+
+    // 35 থেকে 99 এর মধ্যে একটা সুন্দর র‍্যান্ডম-লাইক স্কোর
+    const score = 35 + (hash % 65);
+
+    percentEl.textContent = score + "%";
+    resultDiv.style.opacity = "1";
+
+    // বিভিন্ন রেঞ্জে মজার মেসেজ
+    let message = "";
+    if (score >= 90) {
+      message = "ওয়াও! তোমরা তো একদম আগুন! 🔥🔥 প্রেমের রাজা-রানী!";
+    } else if (score >= 75) {
+      message = "খুবই ভালো ম্যাচ! 💞 শীঘ্রই প্রপোজ করো!";
+    } else if (score >= 60) {
+      message = "মোটামুটি ভালো সম্পর্ক হতে পারে... চেষ্টা চালিয়ে যাও! 😉";
+    } else if (score >= 40) {
+      message = "বন্ধুত্ব ভালো আছে, প্রেমে একটু সময় লাগবে...";
+    } else {
+      message = "আরে! অন্য কাউকে খুঁজে দেখো না? 😅";
+    }
+
+    msgEl.textContent = message;
+  }
+</script>
+
+</body>
+</html>
